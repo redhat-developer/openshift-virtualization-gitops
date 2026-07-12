@@ -33,6 +33,9 @@ sleep 60
 envsubst < .bootstrap/argocd.yaml | oc apply -f -
 sleep 30
 envsubst < .bootstrap/root-application.yaml | oc apply -f -
+oc apply -f .bootstrap/acm/namespace.yaml
+oc apply -f .bootstrap/acm/operator-group.yaml
+oc apply -f .bootstrap/acm/subscription.yaml
 ```
 
 ## High-Level Architecture

@@ -1,6 +1,21 @@
-apiVersion: v1
-kind: Namespace
-metadata:
-  labels:
-    openshift.io/cluster-monitoring: "true"
-  name: openshift-gitops
+object-templates-raw: |
+  {{- if not (lookup "v1" "Namespace" "" "openshift-gitops") }}
+  - complianceType: musthave
+    objectDefinition:
+      apiVersion: v1
+      kind: Namespace
+      metadata:
+        labels:
+          openshift.io/cluster-monitoring: "true"
+        name: openshift-gitops
+  {{- end }}
+  {{- if not (lookup "v1" "Namespace" "" "openshift-gitops-operator") }}
+  - complianceType: musthave
+    objectDefinition:
+      apiVersion: v1
+      kind: Namespace
+      metadata:
+        labels:
+          openshift.io/cluster-monitoring: "true"
+        name: openshift-gitops-operator
+  {{- end }}
