@@ -1,0 +1,36 @@
+apiVersion: hypershift.openshift.io/v1beta1
+kind: NodePool
+metadata:
+  name: {{ .Release.Name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "hcp-cluster.labels" . | nindent 4 }}
+spec:
+  clusterName: {{ .Release.Name }}
+  replicas: {{ .Values.nodePool.replicas }}
+  management:
+    autoRepair: true
+    upgradeType: Replace
+    replace:
+      strategy: RollingUpdate
+      rollingUpdate:
+        maxUnavailable: 1
+        maxSurge: 1
+  release:
+    image: {{ .Values.releaseImage }}
+  platform:
+    type: KubeVirt
+    kubevirt:
+      compute:
+        cores: {{ .Values.nodePool.cores }}
+        memory: {{ .Values.nodePool.memory }}
+      rootVolume:
+        diskSize: {{ .Values.nodePool.rootVolumeSize }}
+        type: Persistent
+        persistent:
+          size: {{ .Values.nodePool.rootVolumeSize }}Gi
+          {{- if .Values.nodePool.rootVolumeStorageClass }}
+          storageClassName: {{ .Values.nodePool.rootVolumeStorageClass }}
+          {{- end }}
+          accessModes:
+            {{- toYaml .Values.nodePool.rootVolumeAccessModes | nindent 12 }}

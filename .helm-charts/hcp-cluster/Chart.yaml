@@ -1,0 +1,9 @@
+apiVersion: v2
+name: hcp-cluster
+description: A Helm chart for deploying Hosted Control Plane clusters on OpenShift with KubeVirt
+
+type: application
+
+version: 0.1.0
+
+appVersion: "4.17.0"

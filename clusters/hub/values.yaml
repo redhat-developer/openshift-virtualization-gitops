@@ -137,6 +137,13 @@ applications:
     source:
       path: clusters/hub/overlays/cluster-etl6
 
-     
+# HCP Clusters
 
-   
+  hcp-example:
+    enabled: false
+    annotations:
+      argocd.argoproj.io/sync-wave: '25'
+    destination:
+      namespace: clusters-hcp-example
+    source:
+      path: clusters/hub/overlays/hcp-cluster-example
