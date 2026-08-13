@@ -1,0 +1,27 @@
+clusterSet: default
+location: mylab
+releaseImage: quay.io/openshift-release-dev/ocp-release:4.17.0-x86_64
+sshKey: none
+
+networking:
+  podCIDR: 10.132.0.0/14
+  serviceCIDR: 172.31.0.0/16
+  clusterCIDR: 10.132.0.0/14
+  hostPrefix: 23
+  machineNetwork: 10.0.0.0/16
+
+nodePool:
+  replicas: 2
+  cores: 8
+  memory: 16Gi
+  rootVolumeSize: 120
+  rootVolumeStorageClass: ""
+  rootVolumeAccessModes:
+    - ReadWriteMany
+
+etcd:
+  storageClass: ""
+  storageSize: 8Gi
+
+servicePublishingStrategy:
+  type: NodePort
